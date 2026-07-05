@@ -246,8 +246,15 @@
   .sec-head .tag{
     font-family:'JetBrains Mono',monospace; font-weight:600; letter-spacing:2px; text-transform:uppercase;
     color:var(--blue-bright); font-size:12px; display:flex; align-items:center; gap:10px; margin-bottom:14px;
+    position:relative; width:fit-content;
   }
   .sec-head .tag::before{ content:"//"; color:var(--arm); }
+  .sec-head .tag::after{
+    content:""; position:absolute; left:0; bottom:-5px; height:1px; width:100%;
+    background:linear-gradient(90deg, var(--blue-bright), transparent);
+    transform:scaleX(0); transform-origin:left; transition:transform .6s cubic-bezier(.16,.84,.44,1);
+  }
+  .sec-head.in-view .tag::after{ transform:scaleX(1); }
   .sec-head h2{ font-family:'Orbitron',sans-serif; font-weight:700; font-size:clamp(24px,3.2vw,36px); }
   .sec-head p{ color:var(--muted); margin-top:14px; font-size:15.5px; }
 
@@ -310,7 +317,10 @@
     transform-style:preserve-3d;
     transition:transform .42s cubic-bezier(.22,1,.36,1), border-color .25s, box-shadow .3s; backface-visibility:hidden; -webkit-backface-visibility:hidden;
   }
-  .player-card:hover{ border-color:var(--blue-deep); box-shadow:0 20px 40px -22px rgba(0,0,0,0.7); }
+  .player-card:hover{
+    border-color:var(--blue-deep);
+    box-shadow:0 20px 40px -22px rgba(0,0,0,0.7), 0 0 0 1px rgba(79,127,255,.12), 0 0 32px -8px rgba(79,127,255,.25);
+  }
   .player-card.dragging{
     z-index:40; transition:none; cursor:grabbing;
     border-color:var(--blue); box-shadow:0 30px 60px -20px rgba(79,127,255,.55);
@@ -803,8 +813,8 @@
         <div class="player-top"><div class="platform-chip console">CONSOLE</div></div>
         <div class="player-name">Heki</div>
         <div class="player-role">Console · Double Deck</div>
-        <div class="player-desc">Melhor jogador de console de Double Deck do mundo (ranking global).</div>
-        <div class="player-badges"><span class="mini-badge exclusive">Único console do time</span></div>
+        <div class="player-desc" data-i18n="desc_heki">Melhor jogador de console de Double Deck do mundo (ranking global).</div>
+        <div class="player-badges"><span class="mini-badge exclusive" data-i18n="badge_heki">Único console do time</span></div>
       </div>
 
       <div class="player-card tilt-lg reveal" data-player="luca" data-platform="1">
@@ -813,8 +823,8 @@
         <div class="player-top"><div class="platform-chip pc">PC</div></div>
         <div class="player-name">Luca</div>
         <div class="player-role">PC · Double Deck</div>
-        <div class="player-desc">Um dos melhores jogadores de PC em 1v1 de toda a América do Sul.</div>
-        <div class="player-badges"><span class="mini-badge">Especialista 1v1</span></div>
+        <div class="player-desc" data-i18n="desc_luca">Um dos melhores jogadores de PC em 1v1 de toda a América do Sul.</div>
+        <div class="player-badges"><span class="mini-badge" data-i18n="badge_luca">Especialista 1v1</span></div>
       </div>
 
       <div class="player-card tilt-lg reveal" data-player="pulga" data-platform="1">
@@ -823,8 +833,8 @@
         <div class="player-top"><div class="platform-chip pc">PC</div></div>
         <div class="player-name">Pulga</div>
         <div class="player-role">PC · Double Deck</div>
-        <div class="player-desc">Um dos melhores jogadores de 4v4 de PC da SA.</div>
-        <div class="player-badges"><span class="mini-badge">Especialista 4v4</span></div>
+        <div class="player-desc" data-i18n="desc_pulga">Um dos melhores jogadores de 4v4 de PC da SA.</div>
+        <div class="player-badges"><span class="mini-badge" data-i18n="badge_pulga">Especialista 4v4</span></div>
       </div>
 
       <div class="player-card tilt-lg reveal" data-player="nuc" data-platform="2">
@@ -833,8 +843,8 @@
         <div class="player-top"><div class="platform-chip mobile">MOBILE</div></div>
         <div class="player-name">Nuc / rbt</div>
         <div class="player-role">Mobile · Double Deck</div>
-        <div class="player-desc">Melhor jogador mobile de toda a América do Sul.</div>
-        <div class="player-badges"><span class="mini-badge exclusive">Único mobile do time</span></div>
+        <div class="player-desc" data-i18n="desc_nuc">Melhor jogador mobile de toda a América do Sul.</div>
+        <div class="player-badges"><span class="mini-badge exclusive" data-i18n="badge_nuc">Único mobile do time</span></div>
       </div>
 
       <div class="player-card tilt-lg reveal" data-player="jeffer" data-platform="1">
@@ -843,7 +853,7 @@
         <div class="player-top"><div class="platform-chip pc">PC</div></div>
         <div class="player-name">Jeffer</div>
         <div class="player-role">PC · Double Deck</div>
-        <div class="player-desc">Melhor jogador peruano do cenário competitivo.</div>
+        <div class="player-desc" data-i18n="desc_jeffer">Melhor jogador peruano do cenário competitivo.</div>
         <div class="player-badges"><span class="mini-badge">🇵🇪 Peru</span></div>
       </div>
 
@@ -853,7 +863,7 @@
         <div class="player-top"><div class="platform-chip pc">PC</div></div>
         <div class="player-name">Ragnarok</div>
         <div class="player-role">PC · Double Deck</div>
-        <div class="player-desc">Segundo melhor jogador peruano do cenário competitivo.</div>
+        <div class="player-desc" data-i18n="desc_ragnarok">Segundo melhor jogador peruano do cenário competitivo.</div>
         <div class="player-badges"><span class="mini-badge">🇵🇪 Peru</span></div>
       </div>
 
@@ -863,9 +873,9 @@
         <div class="player-top"><div class="platform-chip pc">PC</div></div>
         <div class="player-name">Akz</div>
         <div class="player-role">PC · Double Deck &amp; Classic</div>
-        <div class="player-desc">PC extremamente consistente, atuando tanto em Double Deck quanto em Classic.</div>
+        <div class="player-desc" data-i18n="desc_akz">PC extremamente consistente, atuando tanto em Double Deck quanto em Classic.</div>
         <div class="player-badges">
-          <span class="mini-badge">Dupla função</span>
+          <span class="mini-badge" data-i18n="badge_akz1">Dupla função</span>
           <span class="mini-badge exclusive">DD + Classic</span>
         </div>
       </div>
@@ -927,7 +937,14 @@
       roster_reset:'Reset order',
       classic_h2:"Brazil's best players — Classic", classic_p:"Akz already represents the team in this mode. The rest of the Classic roster will be revealed soon.",
       classic_h3:'Classic roster in the works', classic_card_p:"We're finalizing the last names for the Classic team. Stay tuned — announcement coming soon.",
-      footer_text:'Timebomb Duels · Only 100% SA team · EAS (Double Deck, OTA admins)'
+      footer_text:'Timebomb Duels · Only 100% SA team · EAS (Double Deck, OTA admins)',
+      desc_heki:"World's best console Double Deck player (global ranking).", badge_heki:"Team's only console player",
+      desc_luca:"One of the best 1v1 PC players in all of South America.", badge_luca:'1v1 specialist',
+      desc_pulga:'One of the best 4v4 PC players in SA.', badge_pulga:'4v4 specialist',
+      desc_nuc:'Best mobile player in all of South America.', badge_nuc:"Team's only mobile player",
+      desc_jeffer:"Best Peruvian player in the competitive scene.",
+      desc_ragnarok:'Second-best Peruvian player in the competitive scene.',
+      desc_akz:'Extremely consistent on PC, playing both Double Deck and Classic.', badge_akz1:'Dual role'
     },
     es: {
       nav_sobre:'Sobre', nav_eas:'EAS', nav_dd:'Double Deck', nav_classic:'Classic',
@@ -948,7 +965,14 @@
       roster_reset:'Restablecer orden',
       classic_h2:'Mejores jugadores de Brasil — Classic', classic_p:'Akz ya representa al equipo en este modo. El resto del plantel de Classic se revelará pronto.',
       classic_h3:'Plantel de Classic en construcción', classic_card_p:'Estamos cerrando los últimos nombres del equipo de Classic. Atento — anuncio pronto.',
-      footer_text:'Timebomb Duels · Único equipo 100% SA · EAS (Double Deck, admins OTA)'
+      footer_text:'Timebomb Duels · Único equipo 100% SA · EAS (Double Deck, admins OTA)',
+      desc_heki:'Mejor jugador de consola de Double Deck del mundo (ranking global).', badge_heki:'Único de consola del equipo',
+      desc_luca:'Uno de los mejores jugadores de PC en 1v1 de toda Sudamérica.', badge_luca:'Especialista 1v1',
+      desc_pulga:'Uno de los mejores jugadores de 4v4 de PC de SA.', badge_pulga:'Especialista 4v4',
+      desc_nuc:'Mejor jugador mobile de toda Sudamérica.', badge_nuc:'Único de mobile del equipo',
+      desc_jeffer:'Mejor jugador peruano de la escena competitiva.',
+      desc_ragnarok:'Segundo mejor jugador peruano de la escena competitiva.',
+      desc_akz:'PC extremadamente consistente, jugando tanto Double Deck como Classic.', badge_akz1:'Doble función'
     }
   };
   // pt não precisa de tabela — é o que já está escrito no HTML.
